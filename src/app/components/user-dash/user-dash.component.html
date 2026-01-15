@@ -1,0 +1,85 @@
+<aside class="sidebar">
+  <h2>Welcome, User</h2>
+  <nav>
+    <a [class.active]="activeTab === 'dashboard'" (click)="setActiveTab('dashboard')">Dashboard</a>
+    <a [class.active]="activeTab === 'available'" (click)="setActiveTab('available')">Available Laptops</a>
+    <a [class.active]="activeTab === 'rentals'" (click)="setActiveTab('rentals')">My Rentals</a>
+    <a (click)="logout()">Logout</a>
+  </nav>
+  <div class="profile-info">
+    <p><strong>Name:</strong> {{ currentUser?.fullName }}</p>
+    <p><strong>Email:</strong> {{ currentUser?.email }}</p>
+    <p><strong>Role:</strong> {{ currentUser?.role }}</p>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Dashboard Section -->
+  <div *ngIf="activeTab === 'dashboard'" class="header">
+    <h1>Laptop Rental Dashboard</h1>
+    <p>Explore and manage your rentals!</p>
+  </div>
+
+  <!-- Available Laptops Section -->
+  <section *ngIf="activeTab === 'available'">
+    <h2>Available Laptops</h2>
+
+    <div class="brand-subtabs">
+      <button (click)="setBrandFilter('all')" [class.active]="selectedBrand === 'all'">All</button>
+      <button (click)="setBrandFilter('hp')" [class.active]="selectedBrand === 'hp'">HP</button>
+      <button (click)="setBrandFilter('dell')" [class.active]="selectedBrand === 'dell'">Dell</button>
+      <button (click)="setBrandFilter('lenovo')" [class.active]="selectedBrand === 'lenovo'">Lenovo</button>
+      <button (click)="setBrandFilter('other')" [class.active]="selectedBrand === 'other'">Other</button>
+    </div>
+
+    <div class="laptop-list">
+      <div class="laptop-card" *ngFor="let l of filteredLaptops">
+        <img [src]="'data:image/jpeg;base64,' + l.image" alt="{{ l.brand }} {{ l.model }}" class="laptop-image" />
+        <h3>{{ l.brand }} {{ l.model }}</h3>
+        <p><strong>Condition:</strong> {{ l.lap_condition }}</p>
+        <p class="status" [ngClass]="l.availability ? 'available' : 'rented'">
+          {{ l.availability ? 'Available' : 'Rented' }}
+        </p>
+        <button class="rent-btn" [disabled]="!l.availability" (click)="openRentModal(l)">
+          {{ l.availability ? 'Rent Now' : 'Unavailable' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- My Rentals Section -->
+  <section class="rental-history" *ngIf="activeTab === 'rentals'">
+    <h2>My Rental History</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Rental ID</th>
+          <th>Laptop</th>
+          <th>Rental Date</th>
+          <th>Return Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of userRentals">
+          <td>{{ r.rentalId }}</td>
+          <td>{{ r.laptop }}</td>
+          <td>{{ r.rentalDate }}</td>
+          <td>{{ r.returnDate || '—' }}</td>
+          <td>{{ r.status }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<!-- Rent Confirmation Modal -->
+<div class="modal" [class.active]="rentModalVisible">
+  <div class="modal-content">
+    <h2>Confirm Rental</h2>
+    <p *ngIf="selectedLaptop">Are you sure you want to rent the {{ selectedLaptop.brand }} {{ selectedLaptop.model }}?</p>
+    <button class="confirm-btn" >Yes, Rent</button>
+    <button class="cancel-btn" (click)="closeRentModal()">Cancel</button>
+  </div>
+</div>

@@ -1,0 +1,264 @@
+/* Reset & basics */ 
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f9fafc;
+  color: #333;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background: #0b3d91;
+  color: white;
+  padding: 25px 20px;
+  position: fixed;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.sidebar h2 {
+  margin-bottom: 40px;
+  font-weight: 700;
+  text-align: center;
+}
+.sidebar nav a {
+  color: white;
+  text-decoration: none;
+  padding: 12px 15px;
+  display: block;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: #174fa0;
+}
+.sidebar .profile-info {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Main content */
+.main-content {
+  margin-left: 260px;
+  padding: 30px 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Header */
+.header {
+  border-bottom: 2px solid #e4e7eb;
+  padding-bottom: 15px;
+}
+.header h1 {
+  font-weight: 700;
+  color: #0b3d91;
+}
+
+/* Brand filter buttons (sub-tabs) */
+.brand-subtabs {
+  display: flex;
+  gap: 15px;
+  border-bottom: 2px solid #0b3d91;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+.brand-subtab {
+  background: transparent;
+  border: none;
+  padding: 10px 20px;
+  font-weight: 600;
+  color: #0b3d91;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+  white-space: nowrap;
+}
+.brand-subtab:hover {
+  color: #174fa0;
+}
+.brand-subtab.active {
+  border-bottom-color: #0b3d91;
+  color: #0b3d91;
+}
+.brand-subtabs button{
+  padding: 2px 5px;
+  border: none;
+}
+
+.brand-subtabs button:active{
+  background: #568fdf;
+}
+
+/* Laptop cards */
+.laptop-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.laptop-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease;
+}
+.laptop-card:hover {
+  transform: translateY(-5px);
+}
+.laptop-image {
+  width: 100%;
+  height: 150px;
+  border-radius: 12px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  background: #f0f0f0;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+}
+.laptop-card h3 {
+  margin: 5px 0;
+  color: #0b3d91;
+}
+.laptop-card p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+.status {
+  font-weight: 700;
+  margin-top: 5px;
+}
+.status.available {
+  color: #28a745;
+}
+.status.rented {
+  color: #dc3545;
+}
+button.rent-btn {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #0b3d91;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+}
+button.rent-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+button.rent-btn:hover:not(:disabled) {
+  background-color: #174fa0;
+}
+
+/* Rental history table */
+.rental-history table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+.rental-history th,
+.rental-history td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #e4e7eb;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.rental-history th {
+  background-color: #f1f3f5;
+  font-weight: 700;
+  color: #0b3d91;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal.active {
+  display: flex;
+}
+.modal-content {
+  background: white;
+  padding: 25px 30px;
+  border-radius: 12px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.modal-content h2 {
+  margin-bottom: 15px;
+  color: #0b3d91;
+}
+.modal-content p {
+  margin-bottom: 25px;
+  font-size: 1rem;
+}
+.modal-content button {
+  padding: 10px 20px;
+  margin: 0 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.modal-content .confirm-btn {
+  background-color: #28a745;
+  color: white;
+}
+.modal-content .confirm-btn:hover {
+  background-color: #218838;
+}
+.modal-content .cancel-btn {
+  background-color: #dc3545;
+  color: white;
+}
+.modal-content .cancel-btn:hover {
+  background-color: #c82333;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+  .laptop-list {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}

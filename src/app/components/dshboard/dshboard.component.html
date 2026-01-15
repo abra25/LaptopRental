@@ -1,0 +1,211 @@
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2>Admin Panel</h2>
+  <a [class.active]="activeTab === 'home'" (click)="setActiveTab('home')">Home</a>
+  <a [class.active]="activeTab === 'manageLaptops'" (click)="setActiveTab('manageLaptops')">Manage Laptops</a>
+  <a [class.active]="activeTab === 'manageUsers'" (click)="setActiveTab('manageUsers')">Manage Users</a>
+  <a [class.active]="activeTab === 'manageRentals'" (click)="setActiveTab('manageRentals')">Manage Rentals</a>
+  <a [class.active]="activeTab === 'availableLaptops'" (click)="setActiveTab('availableLaptops')">All Available Laptops</a>
+  <a (click)="logout()">Logout</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+  <div class="topbar">
+    <h1>Welcome, Admin</h1>
+    <p>Today: <strong>{{ currentDate }}</strong></p>
+  </div>
+
+  <!-- Home Tab -->
+  <div *ngIf="activeTab === 'home'">
+    <div class="cards">
+      <div class="card"><h3>{{ laptopCount }}</h3><p>Total Laptops</p></div>
+      <div class="card"><h3>{{ availableLaptops }}</h3><p>Available</p></div>
+      <div class="card"><h3>{{ userCount }}</h3><p>Registered Users</p></div>
+      <div class="card"><h3>{{ rentals.length }}</h3><p>Total Rentals</p></div>
+    </div>
+  </div>
+
+  <!-- Manage Laptops -->
+  <div *ngIf="activeTab === 'manageLaptops'" class="table-section">
+    <h2>Laptop Inventory</h2>
+    <form id="addLaptopForm" (submit)="addLaptop(); $event.preventDefault();">
+      <label>Brand: <input type="text" [(ngModel)]="newLaptop.brand" name="brand" required /></label>
+      <label>Model: <input type="text" [(ngModel)]="newLaptop.model" name="model" required /></label>
+      <label>Specs: <input type="text" [(ngModel)]="newLaptop.specs" name="specs" /></label>
+      <label>Condition:
+        <select [(ngModel)]="newLaptop.lap_condition" name="lap_condition">
+          <option value="Excellent">Excellent</option>
+          <option value="Good">Good</option>
+          <option value="Fair">Fair</option>
+        </select>
+      </label>
+      <label>Status:
+        <select [(ngModel)]="newLaptop.availability" name="availability">
+          <option [value]="true">Available</option>
+          <option [value]="false">Rented</option>
+        </select>
+      </label>
+      <label>Image:
+        <input type="file" (change)="onImageSelected($event)" />
+      </label>
+      <img *ngIf="imagePreview" [src]="imagePreview" style="width: 100px; height: auto;" />
+      <button type="submit">Add Laptop</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Image</th>
+          <th>Brand</th>
+          <th>Model</th>
+          <th>Status</th>
+          <th>Condition</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let l of laptop; let i = index">
+          <td>{{ i + 101 }}</td>
+          <td><img [src]="'data:image/jpeg;base64,' + l.image" alt="Laptop" style="width: 60px;" /></td>
+          <td>{{ l.brand }}</td>
+          <td>{{ l.model }}</td>
+          <td>{{ l.availability ? 'Available' : 'Rented' }}</td>
+          <td>{{ l.lap_condition }}</td>
+          <td class="actions">
+            <button class="edit-btn" (click)="openEdit(i)">Edit</button>
+            <button class="delete-btn" (click)="deleteLaptop(i)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Manage Users -->
+  <div *ngIf="activeTab === 'manageUsers'" class="table-section">
+    <h2>Manage Users</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Reg No</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of user">
+          <td>{{ u.userId }}</td>
+          <td>{{ u.fullName }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.regNo }}</td>
+          <td>{{ u.role }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Manage Rentals -->
+  <div *ngIf="activeTab === 'manageRentals'" class="table-section">
+    <h2>Manage Rentals</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Rental ID</th>
+          <th>User</th>
+          <th>Laptop</th>
+          <th>Rental Date</th>
+          <th>Return Date</th>
+          <th>Actual Return</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of rentals">
+          <td>{{ r.rentalId }}</td>
+          <td>{{ r.user }}</td>
+          <td>{{ r.laptop }}</td>
+          <td>{{ r.rentalDate }}</td>
+          <td>{{ r.returnDate }}</td>
+          <td>{{ r.actualReturnDate || '—' }}</td>
+          <td>{{ r.status }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- All Available Laptops -->
+  <div *ngIf="activeTab === 'availableLaptops'" class="all-available-container">
+  <h2>Available Laptops by Brand</h2>
+
+  <div class="brand-subtabs">
+    <button
+      (click)="setBrandFilter('all')"
+      [class.active]="selectedBrand.toLowerCase() === 'all'"
+      class="brand-subtab"
+    >All</button>
+
+    <button
+      (click)="setBrandFilter('hp')"
+      [class.active]="selectedBrand.toLowerCase() === 'hp'"
+      class="brand-subtab"
+    >HP</button>
+
+    <button
+      (click)="setBrandFilter('dell')"
+      [class.active]="selectedBrand.toLowerCase() === 'dell'"
+      class="brand-subtab"
+    >Dell</button>
+
+    <button
+      (click)="setBrandFilter('lenovo')"
+      [class.active]="selectedBrand.toLowerCase() === 'lenovo'"
+      class="brand-subtab"
+    >Lenovo</button>
+
+    <button
+      (click)="setBrandFilter('other')"
+      [class.active]="selectedBrand.toLowerCase() === 'other'"
+      class="brand-subtab"
+    >Other</button>
+  </div>
+
+  <div class="laptop-cards-grid">
+    <div class="laptop-card" *ngFor="let l of filteredAvailableLaptops">
+      <img [src]="'data:image/jpeg;base64,' + l.image" alt="{{ l.brand }} {{ l.model }}" class="laptop-image" />
+
+      <h5>{{ l.brand }} - {{ l.model }}</h5>
+      <p>{{ l.specs }}</p>
+      <p>Status: {{ l.availability ? 'Available' : 'Rented' }}</p>
+      <p>Condition: {{ l.lap_condition }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal" id="editModal" *ngIf="showModal" (click)="closeEdit($event)">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h3>Edit Laptop</h3>
+    <label>Brand:<input type="text" [(ngModel)]="editLaptop.brand" /></label>
+    <label>Model:<input type="text" [(ngModel)]="editLaptop.model" /></label>
+    <label>Status:
+      <select [(ngModel)]="editLaptop.availability">
+        <option [value]="true">Available</option>
+        <option [value]="false">Rented</option>
+      </select>
+    </label>
+    <label>Condition:
+      <select [(ngModel)]="editLaptop.lap_condition">
+        <option>Excellent</option>
+        <option>Good</option>
+        <option>Fair</option>
+      </select>
+    </label>
+    <button (click)="saveEdit()">Save</button>
+    <button class="close" (click)="showModal = false">Cancel</button>
+  </div>
+</div>

@@ -1,0 +1,87 @@
+<header>
+  <h1>In-Course Laptop Rental</h1>
+  <button class="login-btn" (click)="openModal()">Login</button>
+</header>
+
+<section class="hero">
+  <h2>Reliable Laptop Access for Every Student</h2>
+  <p>
+    Reserve, rent, and return laptops easily with our in-course laptop rental system. Available anytime, anywhere!
+  </p>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>Easy Booking</h3>
+    <p>Reserve laptops with just a few clicks and get real-time availability status.</p>
+  </div>
+  <div class="feature">
+    <h3>Track Usage</h3>
+    <p>Monitor rental durations and return times through your personal dashboard.</p>
+  </div>
+  <div class="feature">
+    <h3>Support</h3>
+    <p>Reach out for help anytime through our integrated support center.</p>
+  </div>
+</section>
+
+<section class="about">
+  <div class="about-container">
+    <h2>About Us</h2>
+    <p>
+      The In-Course Laptop Rental System was developed to support students with reliable and on-demand access to laptops
+      for educational purposes.
+    </p>
+    <p>
+      We work closely with universities and colleges to streamline the rental process, maintain device availability, and
+      support student productivity throughout the semester.
+    </p>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Need a Laptop for Your Class?</h2>
+  <p>Sign in now to check availability and book instantly.</p>
+  <button (click)="openModal()">Get Started</button>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <p>&copy; 2025 In-Course Laptop Rental System</p>
+    <p>Contact: infolaptopRental.com | Phone: +255 624 456 789</p>
+    <p>Developed by Your Name / Your Institution</p>
+  </div>
+</footer>
+
+<div class="modal" [ngClass]="{ 'show': isModalOpen }" (click)="outsideClick($event)">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <span class="close" (click)="closeModal()">&times;</span>
+
+    <!-- Login Form -->
+    <div *ngIf="isLoginMode">
+      <h3>Login</h3>
+      <input type="text" placeholder="Username" [(ngModel)]="username" />
+      <input type="password" placeholder="Password" [(ngModel)]="password" />
+      <button (click)="login()">Login</button>
+      <p class="switch-link">Don't have an account?<a href="#" (click)="toggleMode()">Create Account</a>
+      </p>
+    </div>
+
+    <!-- Registration Form -->
+    <div *ngIf="!isLoginMode">
+      <h3>Create Account</h3>
+      <form (ngSubmit)="register()" #form="ngForm">
+        <input type="text" placeholder="Full Name" [(ngModel)]="fullName" name="fullName" required />
+        <input type="text" placeholder="Username" [(ngModel)]="username" name="username" required />
+        <input type="password" placeholder="Password" [(ngModel)]="password" name="password" required />
+        <input type="text" placeholder="Registration No" [(ngModel)]="regNo" name="regNo" required />
+       <input type="email" placeholder="Email" [(ngModel)]="email" name="email" required />
+       <select [(ngModel)]="role" name="role" required>
+        <option value="">Select Role</option>
+        <option value="STUDENT">Student</option>
+        <option value="ADMIN">Admin</option>
+      </select>
+     <button type="submit">Register</button>
+     <p class="switch-link">Already have an account?<a href="#" (click)="toggleMode()">Login</a></p>
+  </form>
+</div>
